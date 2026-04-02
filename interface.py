@@ -56,12 +56,12 @@ def afficher_toutes_les_pieces():
             def cmd_ecl(ecl=eclairage, lbl=lbl_status, var=var_ecl):
                 N.modifier_eclairage(ecl, var.get())
                 if ecl["etat"]:
-                    lbl.config(text=" Allumé ", bg="lightgreen")
+                    lbl.config(text=" Allumé ", bg="lightgreen", fg="black" )
                 else:
-                    lbl.config(text=" Éteint ", bg="gray")
-                    
-            def cmd_suppr_ecl(ecl=eclairage):
-                N.supprimer_eclairage(piece_dict, ecl)
+                    lbl.config(text=" Éteint ", bg="gray", fg="white")
+
+            def cmd_suppr_ecl(ecl=eclairage, p=piece_dict):
+                N.supprimer_eclairage(p, ecl)
                 afficher_toutes_les_pieces() # Actualise tout l'écran
             
             Radiobutton(frame_eclairages, text="ON", variable=var_ecl, value=True, command=cmd_ecl).grid(row=i, column=1)
@@ -98,7 +98,7 @@ def afficher_fenetre_reglages(piece_dict):
     fenetre_reglages.title(f"Réglages - {piece_dict['nom']}")
 
 
-    Label(fenetre_reglages, text="Modifier le nom de la pièce", font=("Arial", 12, "bold")).grid(row=0, column=0, sticky="w",padx=(10,0))
+    Label(fenetre_reglages, text="Modifier le nom de la pièce", font=("Arial", 12, "bold")).grid(row=0, column=0, sticky="w",padx=10, pady=5)
 
     Label(fenetre_reglages, text="Nouveau nom :").grid(row=1, column=0,padx=(15,0), pady=5, sticky="w")
     entree_nom = Entry(fenetre_reglages, width=15)
@@ -112,7 +112,7 @@ def afficher_fenetre_reglages(piece_dict):
             afficher_toutes_les_pieces()
             fenetre_reglages.title(f"Réglages - {nouveau_nom}")
 
-    Button(fenetre_reglages, text="Enregistrer",bg="lightgreen", fg="white", command=cmd_sauvegarder_nom).grid(row=1, column=2,padx=(5,10), pady=5,sticky="w")
+    Button(fenetre_reglages, text="Enregistrer",bg="lightgreen", fg="black", command=cmd_sauvegarder_nom).grid(row=1, column=2,padx=(5,10), pady=5,sticky="w")
     
 
     Label(fenetre_reglages, text="Ajouter un éclairage", font=("Arial", 12, "bold")).grid(row=2, column=0,pady=(10, 5),padx=(10,0), sticky="w")
@@ -128,7 +128,7 @@ def afficher_fenetre_reglages(piece_dict):
             afficher_toutes_les_pieces()
             entree_nom_ecl.delete(0, END)
             
-    Button(fenetre_reglages, text="Ajouter",bg="lightgreen", fg="white", command=cmd_ajouter_ecl).grid(row=3, column=2,padx=(5,10), pady=5,sticky="w")
+    Button(fenetre_reglages, text="Ajouter",bg="lightgreen", fg="black", command=cmd_ajouter_ecl).grid(row=3, column=2,padx=(5,10), pady=5,sticky="w")
 
     def cmd_supprimer_piece():
         fenetre_confirmation = Toplevel(fenetre_reglages)
@@ -146,7 +146,7 @@ def afficher_fenetre_reglages(piece_dict):
         Button(fram_bnt_confirmation,font=('Arial', 10, 'bold'), text="Non", width=8, command=fenetre_confirmation.destroy).grid(row=0, column=0, padx=5)
         Button(fram_bnt_confirmation,font=('Arial', 10, 'bold'), text="Oui", fg="white", bg="red", width=8, command=confirmation_positive).grid(row=0, column=1, padx=5)
 
-    Button(fenetre_reglages, text="supprimer la pièce",bg="red", fg="white", font=("Arial", 10, "bold"), command=cmd_supprimer_piece).grid(row=4, column=0, pady=15, columnspan=3)
+    Button(fenetre_reglages, text="Supprimer la pièce",bg="red", fg="white", font=("Arial", 10), command=cmd_supprimer_piece).grid(row=4, column=0, pady=15, columnspan=3)
 
 def cmd_ajouter_piece_principale():
     nom = entree_ajout_nom.get()
@@ -160,15 +160,15 @@ def cmd_ajouter_piece_principale():
         msg_ajout.config(text="Veuillez saisir un nom.")
 
 
-#  CRÉATION DU MENU DU BAS 
-frame_menu = Frame(ma_fenetre, bd=2, relief=GROOVE)
+#  CRÉATION DU FRAME D'AJOUT DE PIÈCE 
+frame_menu = Frame(ma_fenetre, bd=2, relief=GROOVE, pady=5)
 frame_menu.grid(row=0, column=0, pady=5, padx=10)
 
 Label(frame_menu, text="Nom de la pièce :", fg="black").grid(row=0, column=0, padx=5, pady=5)
 
 entree_ajout_nom = Entry(frame_menu, width=20, fg="gray")
 entree_ajout_nom.grid(row=0, column=1, padx=5, pady=2)
-entree_ajout_nom.insert(0,"texte...")
+entree_ajout_nom.insert(0,"Chambre")
 
 Button(frame_menu, text="Ajouter", bg="lightgray", command=cmd_ajouter_piece_principale).grid(row=0, column=2, padx=5, pady=2)
 
